@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+        body { font-family: 'Open Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="max-w-[480px] mx-auto bg-white min-h-screen shadow-2xl relative border-x border-gray-200 flex flex-col">
+        
+        <!-- Header -->
+        <div class="flex items-center p-4 border-b border-gray-100 bg-white sticky top-0 z-10">
+            <a href="index.html" class="text-xl text-[#0E4D2D] w-8"><i class="fa-solid fa-xmark"></i></a>
+            <h1 class="flex-1 text-center font-bold text-lg">My Cart</h1>
+            <a href="#" onclick="clearCart()" class="text-xs font-bold text-red-500">Clear</a>
+        </div>
+
+        <div class="flex-1 overflow-y-auto pb-40" id="cart-container">
+            <!-- Cutlery Toggle -->
+            <div class="p-4 bg-white mb-2 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-utensils text-green-600"></i>
+                    <div>
+                        <h3 class="font-bold text-sm text-gray-800">Request Cutlery?</h3>
+                        <p class="text-xs text-gray-500">Help us reduce plastic waste</p>
+                    </div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" value="" class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0E4D2D]"></div>
+                </label>
+            </div>
+
+            <!-- Dynamic Cart Items -->
+            <div id="cart-items-list" class="bg-white mb-2">
+                <!-- Items will be injected here via JS -->
+            </div>
+
+            <!-- Upsell -->
+            <div class="bg-white p-4 mb-2">
+                <h3 class="font-bold text-sm mb-3">Popular with your order</h3>
+                <div class="flex overflow-x-auto gap-3 pb-2 no-scrollbar">
+                    <div onclick="addItem('Salad', 80)" class="min-w-[120px] border border-gray-200 rounded-lg p-2 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1599974579688-8dbdd3b43d36?q=80&w=200" class="w-full h-16 object-cover rounded mb-2">
+                        <p class="font-bold text-xs truncate">Green Salad</p>
+                        <p class="text-xs text-gray-500 mb-2">Tk 80</p>
+                        <button class="w-full border border-[#0E4D2D] text-[#0E4D2D] text-xs font-bold rounded py-1">Add</button>
+                    </div>
+                     <div onclick="addItem('Coke', 40)" class="min-w-[120px] border border-gray-200 rounded-lg p-2 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=200" class="w-full h-16 object-cover rounded mb-2">
+                        <p class="font-bold text-xs truncate">Coca Cola</p>
+                        <p class="text-xs text-gray-500 mb-2">Tk 40</p>
+                        <button class="w-full border border-[#0E4D2D] text-[#0E4D2D] text-xs font-bold rounded py-1">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voucher Code -->
+            <div class="bg-white p-4 mb-2 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-ticket text-[#0E4D2D]"></i>
+                    <span class="font-bold text-sm text-gray-800">Apply a voucher</span>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+            </div>
+
+            <!-- Bill Details -->
+            <div class="p-4 bg-white">
+                <h3 class="font-bold text-sm mb-3">Payment Summary</h3>
+                <div class="flex justify-between text-sm text-gray-600 mb-2"><span>Subtotal</span><span id="bill-subtotal">Tk 0</span></div>
+                <div class="flex justify-between text-sm text-gray-600 mb-2"><span>Delivery Fee</span><span>Tk 60</span></div>
+                <div class="flex justify-between text-sm text-gray-600 mb-2"><span>Platform Fee</span><span>Tk 3</span></div>
+                <div class="flex justify-between text-sm text-gray-600 mb-2"><span>VAT (5%)</span><span id="bill-vat">Tk 0</span></div>
+                <div class="border-t border-gray-200 my-2"></div>
+                <div class="flex justify-between font-bold text-base text-gray-800"><span>Total (incl. VAT)</span><span id="bill-total">Tk 0</span></div>
+            </div>
+        </div>
+
+        <!-- Sticky Footer -->
+        <div class="absolute bottom-0 w-full bg-white p-4 shadow-[0_-5px_15px_rgba(0,0,0,0.05)] border-t border-gray-100">
+            <a href="checkout.html" class="flex justify-between items-center bg-[#0E4D2D] text-white w-full py-3 px-4 rounded-lg font-bold hover:bg-[#0b3d23] transition">
+                <span>Review Payment</span>
+                <span id="btn-total">Tk 0</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const deliveryFee = 60;
+        const platformFee = 3;
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-list');
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="p-8 text-center text-gray-400">Your cart is empty</div>';
+                updateTotals();
+                return;
+            }
+
+            let html = '';
+            cart.forEach((item, index) => {
+                html += `
+                <div class="flex p-4 border-b border-gray-50">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-gray-800">${item.name}</h3>
+                        <p class="text-xs text-gray-500 mt-1">Standard</p>
+                        <p class="font-bold text-gray-800 mt-2">Tk ${item.price * item.qty}</p>
+                    </div>
+                    <div class="flex flex-col items-end gap-3">
+                         <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400"><i class="fa-solid fa-bowl-food"></i></div>
+                        <div class="flex items-center border border-gray-200 rounded-lg px-2 py-1 gap-3 shadow-sm">
+                            <button onclick="updateQty(${index}, -1)" class="text-gray-400 hover:text-red-500"><i class="fa-solid fa-minus text-xs"></i></button>
+                            <span class="font-bold text-sm">${item.qty}</span>
+                            <button onclick="updateQty(${index}, 1)" class="text-[#0E4D2D]"><i class="fa-solid fa-plus text-xs"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            updateTotals();
+        }
+
+        function updateQty(index, change) {
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function addItem(name, price) {
+            let existing = cart.find(i => i.name === name);
+            if(existing) existing.qty++;
+            else cart.push({name, price, qty: 1});
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function updateTotals() {
+            let subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            let vat = Math.round(subtotal * 0.05);
+            let total = subtotal + deliveryFee + platformFee + vat;
+
+            document.getElementById('bill-subtotal').innerText = 'Tk ' + subtotal;
+            document.getElementById('bill-vat').innerText = 'Tk ' + vat;
+            document.getElementById('bill-total').innerText = 'Tk ' + total;
+            document.getElementById('btn-total').innerText = 'Tk ' + total;
+            
+            // Save total for checkout page
+            localStorage.setItem('checkoutTotal', total);
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

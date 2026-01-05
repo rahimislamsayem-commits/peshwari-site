@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peshawari Dostorkhan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Open Sans', sans-serif; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        .theme-green { color: #0E4D2D; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <div class="max-w-[480px] mx-auto bg-white min-h-screen shadow-2xl relative border-x border-gray-200 pb-20">
+        
+        <!-- Hero Section -->
+        <div class="relative h-64 w-full">
+            <img src="https://images.unsplash.com/photo-1544025162-d76690b67f11?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover brightness-90">
+            <!-- Header Icons -->
+            <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-center z-10">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg cursor-pointer transition transform active:scale-95">
+                    <i class="fa-solid fa-arrow-left text-gray-700 text-lg"></i>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass text-gray-700 text-lg"></i>
+                    </div>
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg cursor-pointer">
+                        <i class="fa-solid fa-share-nodes text-gray-700 text-lg"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- Logo -->
+            <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
+                <div class="w-20 h-20 bg-[#0E4D2D] rounded-xl shadow-lg flex items-center justify-center border-4 border-white">
+                    <span class="text-white font-bold text-center leading-none text-xs">Peshawari<br>DK</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Restaurant Title -->
+        <div class="pt-10 px-4 text-center">
+            <h1 class="text-xl font-extrabold text-gray-900 tracking-tight">Peshawari Dostorkhan (Express) – Gulshan 1</h1>
+            <div class="flex items-center justify-center gap-2 mt-2 text-sm">
+                <div class="bg-pink-100 px-2 py-0.5 rounded flex items-center gap-1">
+                    <i class="fa-solid fa-gift text-pink-600 text-xs"></i>
+                    <span class="text-xs font-bold text-pink-600">Gift</span>
+                </div>
+                <a href="reviews.html" class="flex items-center gap-1 font-bold text-gray-800 hover:text-[#0E4D2D]">
+                    <i class="fa-solid fa-star text-orange-400 text-xs"></i> 4.9 <span class="text-gray-500 font-normal">(500+ ratings)</span>
+                </a>
+                <span class="text-gray-400">•</span>
+                <span class="text-gray-500">Middle Eastern</span>
+            </div>
+        </div>
+
+        <!-- Delivery & Voucher Info -->
+        <div class="px-4 mt-5 space-y-3">
+            <div class="border border-gray-200 rounded-xl p-3 flex items-center justify-between shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+                <div class="flex items-center gap-3">
+                    <div class="bg-gray-100 rounded-full p-1 flex items-center">
+                        <div class="bg-white rounded-full w-7 h-7 flex items-center justify-center shadow-sm z-10"><i class="fa-solid fa-person-biking text-gray-800 text-xs"></i></div>
+                        <div class="w-7 h-7 flex items-center justify-center text-gray-400"><i class="fa-solid fa-person-walking text-xs"></i></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm text-gray-900">Delivery 25–40 min</span>
+                        <span class="text-xs text-gray-500">Tk 40 delivery • Min. order Tk 50</span>
+                    </div>
+                </div>
+                <div class="text-sm font-bold theme-green cursor-pointer">Change</div>
+            </div>
+
+            <!-- Horizontal Voucher Scroll -->
+            <div class="flex overflow-x-auto hide-scroll gap-3">
+                <div class="min-w-[240px] border border-pink-200 bg-pink-50 rounded-xl px-3 py-2 flex items-center gap-3 relative">
+                    <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center"><i class="fa-solid fa-ticket text-pink-600"></i></div>
+                    <div><span class="font-bold text-sm text-gray-800">20% off</span><p class="text-[10px] text-gray-500">Min order Tk 199</p></div>
+                </div>
+                <div class="min-w-[240px] border border-blue-200 bg-blue-50 rounded-xl px-3 py-2 flex items-center gap-3 relative">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center"><i class="fa-solid fa-credit-card text-blue-600"></i></div>
+                    <div><span class="font-bold text-sm text-gray-800">Tk 50 Cashback</span><p class="text-[10px] text-gray-500">On Bkash payment</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Tabs (Sticky) -->
+        <div class="sticky top-0 bg-white z-30 border-b-2 border-gray-100 mt-6 pt-2 shadow-sm">
+            <div class="flex overflow-x-auto hide-scroll px-4 pb-0">
+                <a href="#popular" class="py-3 mr-6 text-sm font-bold text-gray-900 border-b-4 border-gray-900 whitespace-nowrap">Popular</a>
+                <a href="#reviews" class="py-3 mr-6 text-sm font-bold text-gray-500 whitespace-nowrap hover:text-gray-800">Reviews</a>
+                <a href="#rice" class="py-3 mr-6 text-sm font-bold text-gray-500 whitespace-nowrap hover:text-gray-800">Rice Specials</a>
+                <a href="#mandi" class="py-3 mr-6 text-sm font-bold text-gray-500 whitespace-nowrap hover:text-gray-800">Mandi & Grill</a>
+                <a href="#kebab" class="py-3 mr-6 text-sm font-bold text-gray-500 whitespace-nowrap hover:text-gray-800">Kebabs</a>
+                <a href="#drinks" class="py-3 mr-6 text-sm font-bold text-gray-500 whitespace-nowrap hover:text-gray-800">Drinks</a>
+            </div>
+        </div>
+
+        <!-- Popular Grid -->
+        <div class="px-4 py-6" id="popular">
+            <div class="flex items-center gap-2 mb-4"><i class="fa-solid fa-fire text-orange-600"></i><h2 class="font-extrabold text-lg text-gray-900">Popular</h2></div>
+            <div class="flex overflow-x-auto hide-scroll gap-4 pb-2">
+                <!-- Item 1 -->
+                <div class="min-w-[150px] max-w-[150px]">
+                    <div class="relative h-40 w-full mb-3">
+                        <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=400" class="w-full h-full object-cover rounded-xl">
+                        <div onclick="addToCart('Saudi Kebsa', 420)" class="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md cursor-pointer hover:bg-[#0E4D2D] hover:text-white transition"><i class="fa-solid fa-plus text-sm"></i></div>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-900 leading-tight">Saudi Kebsa</h3>
+                    <p class="text-sm text-gray-500 mt-1 font-semibold">Tk 420</p>
+                </div>
+                <!-- Item 2 -->
+                <div class="min-w-[150px] max-w-[150px]">
+                    <div class="relative h-40 w-full mb-3">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76690b67f11?q=80&w=400" class="w-full h-full object-cover rounded-xl">
+                        <div onclick="addToCart('Laham Mandi', 650)" class="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md cursor-pointer hover:bg-[#0E4D2D] hover:text-white transition"><i class="fa-solid fa-plus text-sm"></i></div>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-900 leading-tight">Laham Mandi</h3>
+                    <p class="text-sm text-gray-500 mt-1 font-semibold">Tk 650</p>
+                </div>
+                 <!-- Item 3 -->
+                 <div class="min-w-[150px] max-w-[150px]">
+                    <div class="relative h-40 w-full mb-3">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=400" class="w-full h-full object-cover rounded-xl">
+                        <div onclick="addToCart('Hummus Platter', 180)" class="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md cursor-pointer hover:bg-[#0E4D2D] hover:text-white transition"><i class="fa-solid fa-plus text-sm"></i></div>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-900 leading-tight">Hummus Platter</h3>
+                    <p class="text-sm text-gray-500 mt-1 font-semibold">Tk 180</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fellow Foodies Say (Review Snippet) -->
+        <div class="px-4 py-4 bg-gray-50 border-t border-gray-200" id="reviews">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-bold text-gray-800">Fellow foodies say</h3>
+                <a href="reviews.html" class="text-xs font-bold theme-green">See all</a>
+            </div>
+            <div class="flex overflow-x-auto hide-scroll gap-3">
+                <div class="min-w-[260px] bg-white p-3 rounded-xl border border-gray-100 shadow-sm">
+                    <p class="text-xs text-gray-600 line-clamp-2 mb-2">"The mutton was falling off the bone. Best mandi in Gulshan area!"</p>
+                    <div class="flex items-center gap-1 text-orange-400 text-[10px]"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                </div>
+                <div class="min-w-[260px] bg-white p-3 rounded-xl border border-gray-100 shadow-sm">
+                    <p class="text-xs text-gray-600 line-clamp-2 mb-2">"Packaging was great, food was hot. Loved the garlic sauce."</p>
+                    <div class="flex items-center gap-1 text-orange-400 text-[10px]"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu List: Rice -->
+        <div class="px-4 py-6" id="rice">
+            <h2 class="font-extrabold text-lg text-gray-900 mb-4">Rice Specialties</h2>
+            
+            <div class="flex justify-between items-start mb-6 group cursor-pointer">
+                <div class="flex-1 pr-3">
+                    <h3 class="font-bold text-base text-gray-900 mb-1">Kabuli Polao</h3>
+                    <div class="text-sm text-gray-500 font-semibold mb-2">Tk 380</div>
+                    <p class="text-sm text-gray-500 line-clamp-2 text-gray-400">Aromatic rice with sweet carrots and raisins.</p>
+                </div>
+                <div class="relative w-28 h-28 flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1606474686419-75508a6d71b5?q=80&w=400" class="w-full h-full object-cover rounded-xl">
+                    <div onclick="addToCart('Kabuli Polao', 380)" class="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-[#0E4D2D] hover:text-white transition"><i class="fa-solid fa-plus text-sm"></i></div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-start mb-6 group cursor-pointer">
+                <div class="flex-1 pr-3">
+                    <h3 class="font-bold text-base text-gray-900 mb-1">Mutton Kacchi</h3>
+                    <div class="text-sm text-gray-500 font-semibold mb-2">Tk 450</div>
+                    <p class="text-sm text-gray-500 line-clamp-2 text-gray-400">Traditional biye bari style kacchi biryani.</p>
+                </div>
+                <div class="relative w-28 h-28 flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=400" class="w-full h-full object-cover rounded-xl">
+                    <div onclick="addToCart('Mutton Kacchi', 450)" class="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-[#0E4D2D] hover:text-white transition"><i class="fa-solid fa-plus text-sm"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-gray-100 mx-4">
+
+        <!-- Menu List: Mandi -->
+        <div class="px-4 py-6" id="mandi">
+            <h2 class="font-extrabold text-lg text-gray-900 mb-4">Mandi & Grill</h2>
+            
+            <div class="flex justify-between items-start mb-6 group cursor-pointer">
+                <div class="flex-1 pr-3">
+                    <h3 class="font-bold text-base text-gray-900 mb-1">Laham Mandi (Mutton)</h3>
+                    <div class="text-sm text-gray-500 font-semibold mb-2">Tk 650</div>
+                    <p class="text-sm text-gray-500 line-clamp-2 text-gray-400">Tender shank meat slow cooked in tandoor.</p>
+                </div>
+                <div class="relative w-28 h-28 flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76690b67f11?q=80&w=400" class="w-full h-full object-cover rounded-xl">
+                    <div onclick="addToCart('Laham Mandi', 650)" class="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-[#0E4D2D] hover:text-white transition"><i class="fa-solid fa-plus text-sm"></i></div>
+                </div>
+            </div>
+             <div class="flex justify-between items-start mb-6 group cursor-pointer">
+                <div class="flex-1 pr-3">
+                    <h3 class="font-bold text-base text-gray-900 mb-1">Grilled Chicken Platter</h3>
+                    <div class="text-sm text-gray-500 font-semibold mb-2">Tk 520</div>
+                    <p class="text-sm text-gray-500 line-clamp-2 text-gray-400">Quarter chicken with hummus, pita and garlic sauce.</p>
+                </div>
+                <div class="relative w-28 h-28 flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?q=80&w=400" class="w-full h-full object-cover rounded-xl">
+                    <div onclick="addToCart('Grilled Chicken', 520)" class="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-[#0E4D2D] hover:text-white transition"><i class="fa-solid fa-plus text-sm"></i></div>
+                </div>
+            </div>
+        </div>
+
+         <!-- Menu List: Drinks -->
+         <div class="px-4 py-6" id="drinks">
+            <h2 class="font-extrabold text-lg text-gray-900 mb-4">Drinks</h2>
+            <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-4">
+                <div>
+                    <h3 class="font-bold text-gray-800">Special Borhani</h3>
+                    <div class="text-sm text-gray-500">Tk 80</div>
+                </div>
+                <div onclick="addToCart('Borhani', 80)" class="w-8 h-8 border border-gray-300 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#0E4D2D] hover:text-white"><i class="fa-solid fa-plus"></i></div>
+            </div>
+             <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-4">
+                <div>
+                    <h3 class="font-bold text-gray-800">Badam Sharbat</h3>
+                    <div class="text-sm text-gray-500">Tk 120</div>
+                </div>
+                <div onclick="addToCart('Badam Sharbat', 120)" class="w-8 h-8 border border-gray-300 rounded-full flex items-center justify-center cursor-pointer hover:bg-[#0E4D2D] hover:text-white"><i class="fa-solid fa-plus"></i></div>
+            </div>
+        </div>
+
+        <!-- Sticky Bottom Cart Button (Appears if items in cart) -->
+        <div id="sticky-cart-btn" class="fixed bottom-4 left-0 right-0 max-w-[480px] mx-auto px-4 z-50 hidden">
+            <a href="cart.html" class="flex justify-between items-center bg-[#0E4D2D] text-white py-3 px-5 rounded-xl shadow-lg font-bold">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 border-2 border-white rounded-full flex items-center justify-center text-xs" id="cart-count">0</div>
+                    <span>View Cart</span>
+                </div>
+                <span id="cart-total">Tk 0</span>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // Local Storage Logic to Simulate App State
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function addToCart(name, price) {
+            let existingItem = cart.find(item => item.name === name);
+            if(existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({ name: name, price: price, qty: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateStickyCart();
+            // Visual Feedback
+            const btn = document.getElementById('sticky-cart-btn');
+            btn.classList.add('animate-bounce');
+            setTimeout(() => btn.classList.remove('animate-bounce'), 500);
+        }
+
+        function updateStickyCart() {
+            let totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            let totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            if (totalQty > 0) {
+                document.getElementById('sticky-cart-btn').classList.remove('hidden');
+                document.getElementById('cart-count').innerText = totalQty;
+                document.getElementById('cart-total').innerText = 'Tk ' + totalPrice;
+            }
+        }
+
+        // Initialize on Load
+        updateStickyCart();
+    </script>
+</body>
+</html>

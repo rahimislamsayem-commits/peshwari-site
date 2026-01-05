@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+        body { font-family: 'Open Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="max-w-[480px] mx-auto bg-white min-h-screen shadow-2xl relative border-x border-gray-200 flex flex-col">
+        
+        <!-- Header -->
+        <div class="flex items-center p-4 border-b border-gray-100 bg-white">
+            <a href="cart.html" class="text-lg text-[#0E4D2D] w-8"><i class="fa-solid fa-arrow-left"></i></a>
+            <h1 class="flex-1 text-center font-bold text-lg">Checkout</h1>
+            <div class="w-8"></div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 bg-gray-50">
+            <!-- Address -->
+            <div class="bg-white p-4 rounded-xl shadow-sm mb-4">
+                <div class="flex items-center gap-2 mb-3"><i class="fa-solid fa-location-dot text-[#0E4D2D]"></i><h2 class="font-bold text-gray-800">Delivery Address</h2></div>
+                <div class="relative w-full h-24 bg-gray-200 rounded-lg mb-3 overflow-hidden">
+                    <img src="https://img.freepik.com/free-vector/city-map-navigation-background_23-2148028330.jpg?w=740" class="w-full h-full object-cover opacity-70">
+                </div>
+                <div class="flex justify-between items-start">
+                    <div><h3 class="font-bold text-sm">Home</h3><p class="text-xs text-gray-500 w-48">House 12, Road 5, Block B, Bashundhara R/A, Dhaka</p></div>
+                    <button class="text-[#0E4D2D] font-bold text-xs uppercase">Edit</button>
+                </div>
+            </div>
+
+            <!-- Payment -->
+            <div class="bg-white p-4 rounded-xl shadow-sm mb-4">
+                <div class="flex items-center gap-2 mb-3"><i class="fa-solid fa-wallet text-[#0E4D2D]"></i><h2 class="font-bold text-gray-800">Payment Method</h2></div>
+                <label class="flex items-center justify-between p-3 border border-[#0E4D2D] bg-green-50 rounded-lg cursor-pointer mb-2">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-money-bill-wave text-[#0E4D2D] text-lg"></i><span class="font-bold text-sm text-gray-800">Cash on Delivery</span></div>
+                    <div class="w-5 h-5 rounded-full border-2 border-[#0E4D2D] flex items-center justify-center"><div class="w-2.5 h-2.5 bg-[#0E4D2D] rounded-full"></div></div>
+                </label>
+            </div>
+            
+            <!-- Summary -->
+             <div class="bg-white p-4 rounded-xl shadow-sm mb-20">
+                <h2 class="font-bold text-gray-800 mb-2">Your Order</h2>
+                 <div class="flex justify-between items-center font-bold"><span>To Pay</span><span class="text-[#0E4D2D]">Tk 1130</span></div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 w-full bg-white p-4 shadow-[0_-5px_15px_rgba(0,0,0,0.05)] border-t border-gray-100">
+            <a href="delivery.html" class="block text-center bg-[#0E4D2D] text-white w-full py-3 px-4 rounded-lg font-bold hover:bg-[#0b3d23] transition">Place Order</a>
+        </div>
+    </div>
+</body>
+</html>

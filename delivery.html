@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+        body { font-family: 'Open Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="max-w-[480px] mx-auto bg-white min-h-screen shadow-2xl relative border-x border-gray-200 flex flex-col">
+        
+        <!-- Header Overlay -->
+        <div class="absolute top-0 w-full z-10 flex justify-between p-4">
+            <a href="index.html" class="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md text-gray-700"><i class="fa-solid fa-xmark"></i></a>
+            <div class="bg-white px-3 py-1 rounded-full shadow-md text-sm font-bold text-gray-700">Order #PD-8821</div>
+        </div>
+
+        <!-- Map Area -->
+        <div class="h-[50vh] w-full bg-gray-200 relative">
+             <img src="https://img.freepik.com/free-vector/city-map-navigation-background_23-2148028330.jpg?w=740" class="w-full h-full object-cover grayscale opacity-60">
+             
+             <!-- Rider Pin -->
+             <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                <div class="w-20 h-20 bg-[#0E4D2D]/20 rounded-full flex items-center justify-center animate-pulse">
+                    <div class="w-10 h-10 bg-[#0E4D2D] rounded-full flex items-center justify-center text-white border-2 border-white shadow-xl">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                </div>
+             </div>
+             
+             <!-- Floating Status Pill -->
+             <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 bg-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap z-10">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
+                <span class="text-xs font-bold text-gray-700" id="map-status">Food is being prepared...</span>
+             </div>
+        </div>
+
+        <!-- Bottom Sheet -->
+        <div class="flex-1 bg-white -mt-6 rounded-t-3xl relative z-20 p-6 shadow-[0_-5px_20px_rgba(0,0,0,0.1)]">
+            <div class="w-12 h-1 bg-gray-300 rounded-full mx-auto mb-6"></div>
+            
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800" id="time-remaining">25 mins</h2>
+                    <p class="text-sm text-gray-500 font-semibold" id="main-status">Preparing your order</p>
+                </div>
+                <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-store text-gray-400"></i>
+                </div>
+            </div>
+            
+            <!-- Progress Steps -->
+            <div class="flex gap-1 mt-4 mb-6">
+                <div class="h-1 flex-1 bg-[#0E4D2D] rounded-full transition-all duration-1000"></div>
+                <div class="h-1 flex-1 bg-gray-200 rounded-full transition-all duration-1000" id="step-2"></div>
+                <div class="h-1 flex-1 bg-gray-200 rounded-full transition-all duration-1000" id="step-3"></div>
+                <div class="h-1 flex-1 bg-gray-200 rounded-full transition-all duration-1000" id="step-4"></div>
+            </div>
+
+            <!-- Rider Card (Hidden Initially) -->
+            <div id="rider-card" class="hidden opacity-0 transition-opacity duration-500 flex items-center gap-4 bg-gray-50 p-3 rounded-xl border border-gray-100 mb-6">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow">
+                <div class="flex-1">
+                    <h4 class="font-bold text-sm">Karim Ullah</h4>
+                    <p class="text-xs text-gray-500">Yamaha FZ-S • DX-12-9900</p>
+                </div>
+                <button class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-[#0E4D2D] hover:bg-green-200">
+                    <i class="fa-solid fa-phone"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-3">
+                <button class="w-full py-3 bg-gray-100 rounded-lg text-sm font-bold text-gray-700">Cancel Order</button>
+                <a href="index.html" class="block text-center text-xs text-gray-400 mt-2">Back to Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulation Logic
+        setTimeout(() => {
+            // Step 2: Rider Assigned
+            document.getElementById('step-2').classList.remove('bg-gray-200');
+            document.getElementById('step-2').classList.add('bg-[#0E4D2D]');
+            document.getElementById('main-status').innerText = "Rider assigned";
+            document.getElementById('map-status').innerText = "Rider is heading to restaurant";
+            
+            const riderCard = document.getElementById('rider-card');
+            riderCard.classList.remove('hidden');
+            setTimeout(() => riderCard.classList.remove('opacity-0'), 100);
+            
+        }, 3000);
+
+        setTimeout(() => {
+            // Step 3: Picked Up
+            document.getElementById('step-3').classList.remove('bg-gray-200');
+            document.getElementById('step-3').classList.add('bg-[#0E4D2D]');
+            document.getElementById('time-remaining').innerText = "15 mins";
+            document.getElementById('main-status').innerText = "Order picked up";
+            document.getElementById('map-status').innerText = "On the way to you";
+        }, 6000);
+    </script>
+</body>
+</html>
